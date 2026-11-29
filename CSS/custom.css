@@ -231,23 +231,23 @@ h1,h2,h3,h4,h5,h6 {
   margin-bottom: 15%; */
 }
 
-#studio-introduction {
+#locations {
   text-align: center;
   padding: var(--sectionPadding);
 }
 
-#studio-introduction .cs-title {
+#locations .cs-title {
   max-width: inherit;
   color: var(--magpieBlue);
 }
 
-#studio-introduction .cs-text {
+#locations .cs-text {
   max-width: 40.625rem;
   color: var(--primary);
   margin: 0 auto;
 }
 
-#studio-introduction .cs-container-div {
+#locations .cs-container-div {
   width: 100%;
 }
 
