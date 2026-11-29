@@ -30,16 +30,38 @@
         <script type="application/ld+json">
         {
             "@context": "https://schema.org",
-            "@type": "TattooParlor",
-            "name": "Magpie Ink Studio",
-            "image": "https://www.magpieinkstudio.com/Images/og-banner.png",
-            "url": "https://www.magpieinkstudio.com",
-            "description": "Founded by Seulgee Lee, Magpie Ink Studio is an appointment-only tattoo studio based in Chicago.",
-            "address": {
-                "@type": "PostalAddress",
-                "addressLocality": "Chicago",
-                "addressRegion": "IL"
-            }
+            "@graph": [
+                {
+                    "@type": "TattooParlor",
+                    "@id": "https://www.magpieinkstudio.com/locations#bucktown",
+                    "name": "Magpie Ink Studio - Bucktown",
+                    "image": "https://www.magpieinkstudio.com/Images/optimized/bucktown.jpg",
+                    "url": "https://www.magpieinkstudio.com/locations",
+                    "address": {
+                        "@type": "PostalAddress",
+                        "streetAddress": "1913 N Milwaukee Ave",
+                        "addressLocality": "Chicago",
+                        "addressRegion": "IL",
+                        "postalCode": "60647",
+                        "addressCountry": "US"
+                    }
+                },
+                {
+                    "@type": "TattooParlor",
+                    "@id": "https://www.magpieinkstudio.com/locations#wicker-park",
+                    "name": "Magpie Ink Studio - Wicker Park",
+                    "image": "https://www.magpieinkstudio.com/Images/optimized/wickerpark.jpg",
+                    "url": "https://www.magpieinkstudio.com/locations",
+                    "address": {
+                        "@type": "PostalAddress",
+                        "streetAddress": "1721 W North Ave",
+                        "addressLocality": "Chicago",
+                        "addressRegion": "IL",
+                        "postalCode": "60622",
+                        "addressCountry": "US"
+                    }
+                }
+            ]
         }
         </script>
 
@@ -186,7 +208,7 @@
                         <div class="studio-card-content">
                             <h3 class="studio-card-title">Wicker Park Studio</h3>
                             <p class="studio-card-address">1721 W North Ave<br>Chicago, IL 60622</p>
-                            <a class="studio-directions" href="https://www.google.com/maps/search/?api=1&amp;query=1721+W+North+Ave+Chicago+IL+60622" target="_blank" rel="noopener noreferrer">Get Directions</a>
+                            <a class="studio-directions" href="https://www.google.com/maps/search/?api=1&amp;query=Magpie+Ink+Studio%2C+1721+W+North+Ave%2C+Chicago%2C+IL+60622" target="_blank" rel="noopener noreferrer">Get Directions</a>
                         </div>
                     </article>
                 </div>
@@ -478,7 +500,7 @@
                             </section>
                             <section class="footer-location">
                                 <h3>Wicker Park</h3>
-                                <a href="https://www.google.com/maps/search/?api=1&amp;query=1721+W+North+Ave+Chicago+IL+60622" target="_blank" rel="noopener noreferrer" aria-label="Open directions to Wicker Park studio at 1721 W North Ave, Chicago, IL 60622">1721 W North Ave<br>Chicago, IL 60622</a>
+                                <a href="https://www.google.com/maps/search/?api=1&amp;query=Magpie+Ink+Studio%2C+1721+W+North+Ave%2C+Chicago%2C+IL+60622" target="_blank" rel="noopener noreferrer" aria-label="Open directions to Magpie Ink Studio's Wicker Park location at 1721 W North Ave, Chicago, IL 60622">1721 W North Ave<br>Chicago, IL 60622</a>
                             </section>
                         </div>
                     </div>
