@@ -24,6 +24,7 @@
         <!-- The above meta tags *must* come first in the head; any other head content must come *after* these tags -->
         <title>Magpie Ink Studio, Tattoos By Appointment Only in Chicago</title>
         <link rel="stylesheet" type="text/css" href="CSS/custom.css" media="screen">
+        <script src="JS/main.js" defer></script>
         <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Manrope:400,700">
         <link rel="icon" type="image/x-icon" href="Images/Monogram-White-Background.svg">
         <link rel="apple-touch-icon" href="Monogram-White-Background.png" />
@@ -87,7 +88,7 @@
                 <!--Navigation List-->
                 <nav class="cs-nav" role="navigation">
                     <!--Mobile Nav Toggle-->
-                    <button class="cs-toggle" aria-label="mobile menu toggle">
+                    <button class="cs-toggle" aria-label="mobile menu toggle" aria-controls="cs-expanded" aria-expanded="false">
                         <div class="cs-box" aria-hidden="true">
                             <span class="cs-line cs-line1" aria-hidden="true"></span>
                             <span class="cs-line cs-line2" aria-hidden="true"></span>
@@ -127,47 +128,6 @@
                 </nav>
             </div>
         </header>
-        <script>
-            // add classes for mobile navigation toggling
-            const CSbody = document.querySelector('body');
-            const CSnavbarMenu = document.querySelector('#cs-navigation');
-            const CShamburgerMenu = document.querySelector('#cs-navigation .cs-toggle');
-
-            CShamburgerMenu.addEventListener('click', function () {
-                CShamburgerMenu.classList.toggle('cs-active');
-                CSnavbarMenu.classList.toggle('cs-active');
-                CSbody.classList.toggle('cs-open');
-                // run the function to check the aria-expanded value
-                ariaExpanded();
-            });
-
-            // checks the value of aria expanded on the cs-ul and changes it accordingly whether it is expanded or not
-            function ariaExpanded() {
-                const csUL = document.querySelector('#cs-expanded');
-                const csExpanded = csUL.getAttribute('aria-expanded');
-
-                if (csExpanded === 'false') {
-                    csUL.setAttribute('aria-expanded', 'true');
-                } else {
-                    csUL.setAttribute('aria-expanded', 'false');
-                }
-            }
-
-            // mobile nav toggle code
-            const dropDowns = Array.from(document.querySelectorAll('#cs-navigation .cs-dropdown'));
-            for (const item of dropDowns) {
-                const onClick = () => {
-                    const dropDowns2 = Array.from(document.querySelectorAll('#cs-navigation .cs-active'));
-                    for (const itemB of dropDowns2) {
-                        itemB.classList.toggle('cs-active');
-                    }
-                    CSnavbarMenu.classList.toggle('cs-active');
-                    CSbody.classList.toggle('cs-open');
-                    ariaExpanded();
-                };
-                item.addEventListener('click', onClick);
-            }
-        </script>
         <!-- ============================================ -->
         <!--                    Hero                      -->
         <!-- ============================================ -->
@@ -180,12 +140,6 @@
                 <source src="Images/heroVideo2-optimized.mp4" type="video/mp4">
                 Your browser does not support this video.
             </video>
-            <script>
-                const heroVideo = document.getElementById('hero-video');
-                const revealHeroVideo = () => heroVideo.classList.add('is-playing');
-                heroVideo.addEventListener('playing', revealHeroVideo, { once: true });
-                if (!heroVideo.paused && heroVideo.readyState >= 2) revealHeroVideo();
-            </script>
         </section>
         <!-- ============================================ -->
         <!--                  Locations                  -->
@@ -513,66 +467,6 @@
                     <p>&copy; <span id="year"></span> Magpie Ink Studio</p>
                 </div>
             </div>
-            <script>
-                document.getElementById("year").textContent = new Date().getFullYear();
-            </script>
         </footer>
-        <script>
-            // Handle nav link clicks - scroll to section and update URL
-            document.querySelectorAll('a[href^="/"]').forEach(link => {
-                link.addEventListener('click', function(e) {
-                    const path = this.getAttribute('href').replace('/', '');
-                    const section = path ? document.getElementById(path) : document.getElementById('home');
-                    if (section) {
-                        e.preventDefault();
-                        section.scrollIntoView({ behavior: 'smooth' });
-                        history.pushState(null, '', this.getAttribute('href'));
-                    }
-                });
-            });
-
-            // Scroll to section on page load based on URL path
-            (function() {
-                const path = window.location.pathname.replace(/^\//, '').replace(/\/$/, '');
-                if (path && document.getElementById(path)) {
-                    document.getElementById(path).scrollIntoView();
-                }
-            })();
-        </script>
-        <script>
-            (function () {
-                const nav = document.querySelector('#cs-navigation');
-                let idleTimer;
-                let mouseMoveDebounce;
-
-                function startIdleTimer() {
-                    clearTimeout(idleTimer);
-                    idleTimer = setTimeout(() => {
-                        if (!nav.classList.contains('cs-active')) {
-                            nav.classList.add('cs-hidden');
-                        }
-                    }, 2000);
-                }
-
-                function showNav() {
-                    nav.classList.remove('cs-hidden');
-                    startIdleTimer();
-                }
-
-                function onMouseMove() {
-                    nav.classList.remove('cs-hidden');
-                    clearTimeout(mouseMoveDebounce);
-                    mouseMoveDebounce = setTimeout(startIdleTimer, 200);
-                }
-
-                ['scroll', 'touchstart', 'touchmove', 'keydown', 'click', 'pointerdown'].forEach(event => {
-                    window.addEventListener(event, showNav, { passive: true });
-                });
-
-                window.addEventListener('mousemove', onMouseMove, { passive: true });
-
-                startIdleTimer();
-            })();
-        </script>
     </body>
 </html>

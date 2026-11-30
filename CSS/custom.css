@@ -1,18 +1,10 @@
 :root {
-    /* Add these styles to your global stylesheet, which is used across all site pages. You only need to do this once. All elements in the library derive their variables and base styles from this central sheet, simplifying site-wide edits. For instance, if you want to modify how your h2's appear across the site, you just update it once in the global styles, and the changes apply everywhere. */
+    /* Shared site colors, type sizes, and section spacing. */
     --primary: #2D2D2D;
-    /* --primary: #0012B7; */
-    --primaryDark: #2D2D2D;
-    --primaryLight: #A7A2A9;
-    --secondary: #F4F7F5;
     --secondaryLight: #DCE0D7;
     --headerColor: #08090A;
-    /* --bodyTextColor: #F4F7F5;
-    --bodyTextColorWhite: #F4F7F5; */
     --bodyTextColor: var(--primary);
     --bodyTextColorWhite: var(--secondaryLight);
-    --footerColor: var(--secondary);
-    --pageBackground: #E6EAFB;
     --surfaceBackground: #F7F4EF;
     --footerBackground: #2B383B;
     --white: #fff;
@@ -23,7 +15,6 @@
     --headerFontSize: clamp(2.5rem, 3.9vw, 3.0625rem);
     --subHeaderFontSize: clamp(2rem, 2.2vw, 3rem);
     --bodyFontSize: 1.25rem;
-    --bodyFontSizeSmall: 1rem;
     /* 60px - 100px top and bottom */
     --sectionPadding: clamp(10rem, 10vw, 12.25rem) 1rem clamp(1rem, 4vw, 6rem) 1rem;
 }
@@ -49,9 +40,6 @@
 
 #magpie-title {
   padding-top: 30vh;
-}
-
-#magpie-title {
   animation: subtitle-fade-in 1.5s ease forwards;
   opacity: 0;
 }
@@ -90,7 +78,7 @@ body {
 }
 
 img {
-  border-radius: 4px;;
+  border-radius: 4px;
 }
 
 .full-bleed {
@@ -110,26 +98,12 @@ img {
   padding-bottom: 2rem;
 }
 
-#logo-group a {
-  text-decoration: none; /* no underline */
-}
-
-*, *:before, *:after {
+*,
+*::before,
+*::after {
     /* prevents padding from affecting height and width */
     box-sizing: border-box;
 }
-.cs-topper {
-    font-size: var(--topperFontSize);
-    line-height: 1.2em;
-    text-transform: uppercase;
-    text-align: inherit;
-    letter-spacing: .1em;
-    /* font-weight: 700; */
-    color: var(--primary);
-    margin-bottom: 0.25rem;
-    display: block;
-}
-
 .cs-title {
     font-size: var(--headerFontSize);
     /* font-weight: 900; */
@@ -394,10 +368,6 @@ h1,h2,h3,h4,h5,h6 {
   #artists .cs-item:hover .cs-icon {
       transform: rotateY(0);
   }
-  #artists .cs-item:hover .cs-h3 {
-      opacity: 1;
-      transform: translateY(0);
-  }
   #artists .cs-item:hover .cs-hover-box-text {
       opacity: 1;
       transform: translateY(0);
@@ -472,23 +442,6 @@ h1,h2,h3,h4,h5,h6 {
   #artists .cs-icon img {
       width: 100%;
       height: 100%;
-  }
-  #artists .cs-h3 {
-      /* 20px - 25px */
-      font-size: clamp(1.25rem, 2vw, 1.5625rem);
-      line-height: 1.2em;
-      font-weight: 700;
-      margin: 0 auto;
-      max-width: 16.875rem;
-      color: #fff;
-      /* make starting position down 10px and invisible */
-      opacity: 0;
-      transform: translateY(0.625rem);
-      margin-bottom: 0.5rem;
-      transition:
-          opacity 0.3s,
-          transform 0.3s ease-out;
-      transition-delay: 0.1s;
   }
   #artists .cs-hover-box-text {
       /* 13px - 16px */
@@ -628,229 +581,14 @@ h1,h2,h3,h4,h5,h6 {
         margin-bottom: clamp(3rem, 5vw, 6rem);
         color: #fff;
     }
-    #home .cs-button-solid {
-        font-size: 1rem;
-        line-height: 3.5rem;
-        text-decoration: none;
-        /* font-weight: 700; */
-        margin: auto;
-        color: #fff;
-        padding: 0 1.5rem;
-        background-color: var(--primary);
-        border-radius: 0.25rem;
-        display: inline-block;
-        position: relative;
-        z-index: 1;
-    }
-    #home .cs-button-solid:before {
-        content: "";
-        position: absolute;
-        display: block;
-        height: 100%;
-        width: 0%;
-        background: var(--magpieBlue);
-        opacity: 1;
-        top: 0;
-        left: 0;
-        z-index: -1;
-        border-radius: 0.25rem;
-        transition: width 0.3s;
-    }
-    #home .cs-button-solid:hover:before {
-        width: 100%;
-    }
 }
 
-/*-- -------------------------- -->
-<---          Footer            -->
-<--- -------------------------- -*/
-
-/* Mobile - 360px */
-@media only screen and (min-width: 0rem) {
-    #cs-footer-269 {
-        /* 60px - 100px top and bottom */
-        padding: clamp(2.75rem, 3vw, 6.25rem) 1rem;
-        /* padding-top: clamp(2.75rem, 3%, 6.25rem);
-        padding-left: clamp(2.75rem, 3%, 6.25rem);
-        padding-right: clamp(2.75rem, 3%, 6.25rem); */
-        background-color: var(--footerBackground);
-        /* Navigation Links */
-        /* Contact Links */
-    }
-    #cs-footer-269 .cs-container {
-        width: 96%;
-        /* reset on tablet */
-        /* max-width: 34.375rem; */
-        margin: auto;
-        display: flex;
-        justify-content: flex-start;
-        align-items: flex-start;
-        flex-wrap: wrap;
-        /* 68px - 100px */
-        column-gap: clamp(4.25rem, calc(10%), 6.25rem);
-    }
-    #cs-footer-269 .cs-logo-group {
-        /* takes up all the space, lets the other ul's wrap below it */
-        width: 100%;
-        position: relative;
-    }
-    #cs-footer-269 .cs-logo {
-        /* 210px - 240px */
-        width: clamp(13.125rem, 8vw, 15rem);
-        height: auto;
-        display: block;
-        /* 28px - 44px */
-        margin-bottom: clamp(1rem, 1vw, 2.75rem);
-    }
-    #cs-footer-269 .cs-logo-img {
-        width: 30%;
-        height: auto;
-    }
-    #cs-footer-269 .cs-text {
-        /* 14px - 16px */
-        font-size: var(--bodyFontSizeSmall);
-        line-height: 1.5em;
-        margin: 0;
-        margin-bottom: 2rem;
-        /* changes to 305px at desktop */
-        max-width: 33.75rem;
-        color: var(--surfaceBackground);
-    }
-    #cs-footer-269 .cs-nav {
-        padding: 0;
-        margin: 0;
-    }
-    #cs-footer-269 .cs-nav-li {
-        list-style: none;
-        line-height: 1.5em;
-        margin-bottom: 0.5rem;
-    }
-    #cs-footer-269 .cs-nav-li:last-of-type {
-        margin-bottom: 0;
-    }
-    #cs-footer-269 .cs-header {
-        font-size: 1rem;
-        line-height: 1.5em;
-        font-weight: 700;
-        margin-bottom: 0.875rem;
-        color: var(--surfaceBackground);
-        position: relative;
-        display: block;
-    }
-    #cs-footer-269 .cs-nav-link {
-        font-size: 1rem;
-        text-decoration: none;
-        line-height: 1.5em;
-        color: var(--surfaceBackground);
-        position: relative;
-    }
-    #cs-footer-269 .cs-nav-link:before {
-        /* underline */
-        content: "";
-        width: 0%;
-        height: 0.125rem;
-        /* current color of the parent */
-        background: currentColor;
-        opacity: 1;
-        position: absolute;
-        display: block;
-        bottom: -0.125rem;
-        left: 0;
-        transition: width 0.3s;
-    }
-    #cs-footer-269 .cs-nav-link:hover:before {
-        width: 100%;
-    }
-    #cs-footer-269 .cs-contact {
-        margin: 0;
-        padding: 0;
-        width: auto;
-        display: flex;
-        flex-direction: column;
-        align-self: stretch;
-    }
-    #cs-footer-269 .cs-contact-li {
-        list-style: none;
-        margin-bottom: 0rem;
-    }
-    #cs-footer-269 .cs-contact-li:last-of-type {
-        margin-bottom: 0;
-    }
-    #cs-footer-269 .cs-contact-link {
-        font-size: var(--bodyFontSizeSmall);
-        text-decoration: none;
-        line-height: 1.5em;
-        text-align: left;
-        color: var(--surfaceBackground);
-        display: inline-block;
-    }
-    #cs-footer-269 .cs-contact-link:hover {
-        text-decoration:underline;
-    }
-    #cs-footer-269 .cs-address {
-        font-size: 1rem;
-        margin-bottom: 1.25rem;
-    }
-    #cs-footer-269 .cs-social-group {
-        /* pushes away from the other flex items */
-        margin-top: auto;
-        margin-left: auto;
-    }
-    #cs-footer-269 .cs-social {
-        display: inline-flex;
-        justify-content: flex-start;
-        gap: 0.75rem;
-    }
-    #home .cs-social-link {
-        width: 1.5rem;
-        height: 1.5rem;
-        background-color: var(--primary);
-        border-radius: 50%;
-        /* display: flex; */
-        justify-content: center;
-        /* align-items: center;
-        position: relative; */
-        z-index: 1;
-        transition:
-            transform 0.3s,
-            background-color 0.3s;
-    }
-    #home .cs-social-link:hover {
-        background-color: var(--magpieBlue);
-        transform: translateY(-0.1875rem);
-    }
-    #cs-footer-269 .cs-social-img {
-        height: 0.8125rem;
-        width: auto;
-        display: block;
-    }
-}
-/* Tablet - 768px */
-@media only screen and (min-width: 48rem) {
-    #cs-footer-269 .cs-container {
-        max-width: 96%;
-        row-gap: 0;
-    }
-    #cs-footer-269 .cs-logo-group {
-        width: 30%;
-        /* pushes everything to the right of it as far as possible in a flexbox */
-        margin-right: auto;
-    }
-    #cs-footer-269 .cs-text {
-        width: 80%;
-        max-width: 19.0625rem;
-        margin: 0;
-    }
-    #cs-footer-269 .cs-nav,
-    #cs-footer-269 .cs-contact {
-        /* 8px - 12px */
-        margin-top: clamp(0.5rem, 1.2vw, 0.75rem);
-    }
-}
+/* Footer */
 
 #cs-footer-269 {
   padding: clamp(3.5rem, 7vw, 6rem) 1.5rem 1.5rem;
   color: var(--surfaceBackground);
+  background-color: var(--footerBackground);
 }
 
 #cs-footer-269 .footer-container {
@@ -875,12 +613,6 @@ h1,h2,h3,h4,h5,h6 {
   display: block;
   width: 100%;
   height: auto;
-}
-
-#cs-footer-269 .footer-brand > p {
-  max-width: 18rem;
-  margin: 0 0 1.5rem;
-  line-height: 1.6;
 }
 
 #cs-footer-269 .footer-heading {
@@ -908,11 +640,6 @@ h1,h2,h3,h4,h5,h6 {
   margin: 0 0 0.75rem;
   font-size: 1.35rem;
   font-weight: 400;
-}
-
-#cs-footer-269 .footer-location p {
-  margin: 0 0 1rem;
-  line-height: 1.6;
 }
 
 #cs-footer-269 .footer-location a,
@@ -1240,9 +967,6 @@ h1,h2,h3,h4,h5,h6 {
     #cs-navigation .cs-li-link.cs-active:before {
       display: block;
     }
-    #cs-navigation .cs-button-solid {
-      display: none;
-    }
   }
   /*-- -------------------------- -->
   <---     Desktop Navigation     -->
@@ -1340,319 +1064,73 @@ h1,h2,h3,h4,h5,h6 {
       left: 0;
       transition: width 0.3s;
     }
-    #cs-navigation .cs-button-solid {
-      font-size: 1rem;
-      font-weight: 700;
-      /* 46px - 56px */
-      line-height: clamp(2.875em, 5.5vw, 3.5em);
-      text-align: center;
-      text-decoration: none;
-      min-width: 9.375rem;
-      margin: 0;
-      /* prevents padding from adding to the width */
-      box-sizing: border-box;
-      padding: 0 1.5rem;
-      color: #fff;
-      background-color: var(--primary);
-      border-radius: 0.25rem;
-      display: inline-block;
-      position: relative;
-      z-index: 1;
-    }
-    #cs-navigation .cs-button-solid:before {
-      content: "";
-      width: 0%;
-      height: 100%;
-      background: var(--magpieBlue);
-      opacity: 1;
-      border-radius: 0.25rem;
-      position: absolute;
-      top: 0;
-      left: 0;
-      z-index: -1;
-      transition: width 0.3s;
-    }
-    #cs-navigation .cs-button-solid:hover:before {
-      width: 100%;
-    }
   }
 
-/*-- -------------------------- -->
-<---       Contact Form         -->
-<--- -------------------------- -*/
-
-/* Mobile - 360px */
-@media only screen and (min-width: 0rem) {
-  @keyframes scaleFade {
-      0% {
-          transform: translate(-50%, -50%) scale(0);
-      }
-      50% {
-          opacity: 1;
-          transform: translate(-50%, -50%) scale(1.4);
-      }
-      100% {
-          transform: translate(-50%, -50%) scale(1.7);
-          opacity: 0;
-      }
-  }
-  #inquiries {
-      padding: var(--sectionPadding);
-      background-color: var(--secondaryLight);
-  }
-  #inquiries .cs-container {
-      width: 100%;
-      /* max-width: 80rem; */
-      /* margin: 15% 0%; */
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      /* 48px - 64px */
-      gap: clamp(3rem, 6vw, 4rem);
-  }
-  #inquiries .cs-content {
-      /* set text aling to left if content needs to be left aligned */
-      text-align: center;
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      /* centers content horizontally, set to flex-start to left align */
-      align-items: center;
-  }
-  #inquiries .cs-topper {
-      font-size: var(--topperFontSize);
-      line-height: 1.2em;
-      text-transform: uppercase;
-      text-align: inherit;
-      letter-spacing: 0.1em;
-      font-weight: 700;
-      color: var(--magpieBlue);
-      margin-bottom: 0.25rem;
-      display: block;
-  }
-  #inquiries .cs-title {
-      font-size: var(--headerFontSize);
-      /* font-weight: 900; */
-      line-height: 1.2em;
-      text-align: inherit;
-      /* max width of 24 characters including spaces */
-      max-width: 24ch;
-      /* margin: 0 0 1rem 0; */
-      color: var(--magpieBlue);
-      position: relative;
-  }
-  #inquiries .cs-text {
-      line-height: 1.5em;
-      text-align: inherit;
-      width: 100%;
-      max-width: 40.625rem;
-      margin: 0;
-      color: var(--bodyTextColor);
-  }
-  #map .cs-background {
-      width: 66.5rem;
-      max-width: 100%;
-      height: 19.5rem;
-      display: block;
-      position: relative;
-  }
-
-  #map .cs-container {
-    width: 100%;
-    max-width: 67.5rem;
-    margin: auto;
-
-  }
-  #map .cs-background:before {
-      /* yellow dot */
-      content: "";
-      width: 1.125rem;
-      height: 1.125rem;
-      background: var(--magpieBlue);
-      border-radius: 50%;
-      opacity: 1;
-      position: absolute;
-      display: block;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      z-index: 10;
-  }
-  #map .cs-background:after {
-      /* yellow animated ring */
-      content: "";
-      width: 1.125rem;
-      height: 1.125rem;
-      background: transparent;
-      border-radius: 50%;
-      border: 1px solid var(--magpieBlue);
-      opacity: 1;
-      position: absolute;
-      display: block;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%) scale(0);
-      z-index: 10;
-      transition:
-          transform 0.4s,
-          opacity 0.4s;
-      animation-name: scaleFade;
-      animation-duration: 2s;
-      animation-timing-function: linear;
-      animation-fill-mode: forwards;
-      animation-iteration-count: infinite;
-  }
-  #map .cs-background img {
-      position: absolute;
-      top: 0;
-      left: 0;
-      height: 100%;
-      width: 100%;
-      object-fit: cover;
-  }
-  @media only screen and (min-width: 48rem) {
-    #map .cs-background {
-        /* 310px - 568px */
-        height: clamp(19.375rem, 43vw, 35.5rem);
-    }
-  }
-  #inquiries .cs-form {
-      width: 100%;
-      max-width: 66.5rem;
-      display: flex;
-      flex-direction: column;
-      gap: 1.25rem;
-  }
-  #inquiries .cs-label {
-      /* 16px - 20px */
-      /* font-size: clamp(1rem, 2vw, 1.25rem); */
-      line-height: 1.5em;
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 0.75rem;
-      position: relative;
-  }
-  #inquiries .cs-input,
-  #inquiries .cs-textarea,
-  #inquiries select,
-  #inquiries .cs-select {
-      /* added options for the select tag in case you add it, that way it will also have the same styles, add the cs-select class for better specificity when targeting it */
-      /* 16px - 20px */
-      /* font-size: clamp(1rem, 2vw, 1.25rem); */
-      font-family: inherit;
-      margin: 0;
-      /* 24px - 40px */
-      padding: 0 clamp(1.5rem, 5vw, 2.5rem) 0;
-      width: 100%;
-      /* 70px - 90px */
-      height: clamp(4.375rem, 7vw, 5.625rem);
-      background-color: #f1f1f4;
-      /* prevents border and padding from affecting height and width */
-      box-sizing: border-box;
-      border: 2px solid transparent;
-      display: block;
-      position: relative;
-      transition: border-color 0.3s;
-      border-radius: 4px;
-  }
-  #inquiries .cs-input:hover,
-  #inquiries .cs-textarea:hover,
-  #inquiries select:hover,
-  #inquiries .cs-select:hover,
-  #inquiries .cs-input:focus,
-  #inquiries .cs-textarea:focus,
-  #inquiries select:focus,
-  #inquiries .cs-select:focus {
-      /* focus has a black outline, we override it here */
-      outline: none;
-      border-color: var(--magpieBlue);
-  }
-  #inquiries .cs-textarea {
-      width: 100%;
-      margin: 0;
-      padding-top: 1rem;
-      /* changes at tablet */
-      min-height: 12.5rem;
-  }
-  #inquiries .cs-icon {
-      width: 1.875rem;
-      height: auto;
-      position: absolute;
-      /* 24px - 40px, matches the padding left and right of input */
-      right: clamp(1.5rem, 5vw, 2.5rem);
-      /* these two center the icon inside the label */
-      bottom: 50%;
-      transform: translateY(115%);
-  }
-  #inquiries .cs-submit {
-      /* 20px - 25px */
-      font-size: var(--topperFontSize);
-      /* 56px - 84px */
-      line-height: 90px;
-      text-decoration: none;
-      /* font-weight: 700; */
-      text-align: center;
-      /* 28px - 44px, minus the gap value. Should be 48px - 64px, but with a 20px gap on the flexbox, we account for that space when adding our margin top value so its 48px - 64px */
-      margin: clamp(1.75rem, 20vw, 2.75rem) auto;
-      color: var(--bodyTextColorWhite);
-      border: none;
-      /* 150px - 234px */
-      /* min-width: clamp(9.374rem, 18vw, 14.625rem); */
-      width: 90px;
-      height: 90px;
-      padding: 0;
-      background-color: var(--surfaceBackground);
-      border-radius: 50%;
-      display: inline-block;
-      position: relative;
-      z-index: 1;
-      /* prevents padding from adding to the width */
-      box-sizing: border-box;
-      transition: color 0.3s;
-      border-color: var(--magpieBlue);
-      border-style: solid;
-      border-width: 2px;
-      color: var(--magpieBlue);
-      letter-spacing: 0.06em;
-  }
-  #inquiries .cs-submit:before {
-      content: "";
-      position: absolute;
-      height: 100%;
-      width: 0%;
-      background: var(--magpieBlue);
-      opacity: 1;
-      top: 0;
-      left: 0;
-      z-index: -1;
-      border-radius: 50%;
-      /* transition: 0.3s; */
-  }
-  #inquiries .cs-submit:hover {
-      color: var(--bodyTextColorWhite);
-      cursor: pointer;
-  }
-  #inquiries .cs-submit:hover:before {
-      width: 100%;
-  }
+/* Work at Magpie */
+#inquiries {
+  padding: var(--sectionPadding);
+  background-color: var(--secondaryLight);
 }
-/* Tablet - 768px */
-@media only screen and (min-width: 48rem) {
-  #inquiries .cs-form {
-      flex-direction: row;
-      flex-wrap: wrap;
-      justify-content: space-between;
-  }
-  #inquiries .cs-label {
-      width: 48%;
-  }
-  #inquiries .cs-textarea-label {
-      width: 100%;
-  }
-  #inquiries .cs-textarea {
-      /* 280px - 358px */
-      min-height: clamp(12rem, 16vw, 20rem);
-  }
+
+#inquiries .cs-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(3rem, 6vw, 4rem);
+}
+
+#inquiries .cs-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  text-align: center;
+}
+
+#inquiries .cs-title {
+  max-width: 24ch;
+  color: var(--magpieBlue);
+}
+
+#inquiries .cs-submit {
+  width: 90px;
+  height: 90px;
+  margin: clamp(1.75rem, 20vw, 2.75rem) auto;
+  padding: 0;
+  border: 2px solid var(--magpieBlue);
+  border-radius: 50%;
+  background-color: var(--surfaceBackground);
+  color: var(--magpieBlue);
+  font-size: var(--topperFontSize);
+  letter-spacing: 0.06em;
+  line-height: 90px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  transition: color 0.3s;
+}
+
+#inquiries .cs-submit::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 0;
+  border-radius: 50%;
+  background: var(--magpieBlue);
+  z-index: -1;
+}
+
+#inquiries .cs-submit:hover {
+  color: var(--bodyTextColorWhite);
+  cursor: pointer;
+}
+
+#inquiries .cs-submit:hover::before {
+  width: 100%;
 }
