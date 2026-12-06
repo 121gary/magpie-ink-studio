@@ -98,3 +98,10 @@
         startIdleTimer();
     }
 })();
+
+// Direct file previews need the filename that the web server normally resolves.
+if (window.location.protocol === 'file:') {
+    document.querySelectorAll('a[data-local-href]').forEach(link => {
+        link.href = link.dataset.localHref;
+    });
+}
